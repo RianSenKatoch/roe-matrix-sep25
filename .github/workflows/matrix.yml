@@ -1,0 +1,18 @@
+name: matrix-build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        version: [18, 20, 22]
+    steps:
+      - name: matrix-f7dcc45
+        run: echo "Building for version ${{ matrix.version }}"
+      - name: Generate build artifact
+        run: echo "Build output for node ${{ matrix.version }} at $(date -u)" > output.txt
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-f7dcc45-v${{ matrix.version }}
+          path: output.txt
